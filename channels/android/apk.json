@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "platform": "android",
+  "channel": "apk",
+  "releases": [
+    {
+      "version": "0.2.110",
+      "versionCode": 110,
+      "publishedAt": "2026-10-01T07:49:40Z",
+      "releaseUrl": "https://github.com/Cap1talist/Flow-android-releases/blob/584bff06c3780e2ef4ef5216eabaf1737fa1ab10/version.json",
+      "assets": [
+        {
+          "file": "Flow-latest.apk",
+          "url": "https://github.com/Cap1talist/Flow-android-releases/raw/584bff06c3780e2ef4ef5216eabaf1737fa1ab10/Flow-latest.apk",
+          "size": 51056275,
+          "sha256": "30de2dc0c6687214c0ca413e8860997e8028a7e1d8e9b3047465ac22e5f8808f"
+        }
+      ]
+    }
+  ]
+}

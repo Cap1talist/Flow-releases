@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "platform": "windows",
+  "channel": "stable",
+  "releases": [
+    {
+      "version": "1.1.5",
+      "publishedAt": "2026-12-01T13:53:18Z",
+      "releaseUrl": "https://github.com/Cap1talist/Flow-windows-releases/releases/tag/v1.1.5",
+      "assets": [
+        {
+          "file": "Flow-1.1.5-windows-x64-setup.exe",
+          "url": "https://github.com/Cap1talist/Flow-windows-releases/releases/download/v1.1.5/Flow-1.1.5-windows-x64-setup.exe",
+          "size": 111864195,
+          "sha256": "af1afb5e0a9d84a59239751075dbf78214b33944feab5988ea59ab41c55c8b3d"
+        },
+        {
+          "file": "Flow-1.1.5-windows-x64.zip",
+          "url": "https://github.com/Cap1talist/Flow-windows-releases/releases/download/v1.1.5/Flow-1.1.5-windows-x64.zip",
+          "size": 132432555,
+          "sha256": "134365803bf433ebac6d4d32811922370c3a33dfd23681d206ed15b3b75c1633"
+        }
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "publishedAt": "2026-12-01T08:30:41Z",
+      "releaseUrl": "https://github.com/Cap1talist/Flow-windows-releases/releases/tag/v1.1.0",
+      "assets": [
+        {
+          "file": "Flow-1.1.0-windows-x64-setup.exe",
+          "url": "https://github.com/Cap1talist/Flow-windows-releases/releases/download/v1.1.0/Flow-1.1.0-windows-x64-setup.exe",
+          "size": 111828083,
+          "sha256": "6946eea3302ec440729dbaee67cf2aa349f58a27dfe0c591f405560cd682d2a2"
+        }
+      ]
+    }
+  ]
+}

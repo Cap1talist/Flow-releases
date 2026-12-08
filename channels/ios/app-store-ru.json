@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "channel": "app-store-ru",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "build": "110.2",
+      "publishedAt": "2026-12-07",
+      "releaseUrl": "https://apps.apple.com/ru/app/flow-vpn-client/id6818492602"
+    }
+  ]
+}
