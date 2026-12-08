@@ -28,7 +28,10 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m unittest discover -s scripts -p 'test_*.py'
-      - run: python3 scripts/sync_releases.py
+      - name: Check public source channels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/sync_releases.py
 
   publish:
     needs: verify

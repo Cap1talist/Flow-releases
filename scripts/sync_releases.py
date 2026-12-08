@@ -1,6 +1,7 @@
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 from dataclasses import dataclass
@@ -57,7 +58,10 @@ def version_key(version):
 
 
 def read_json(url):
-    request = Request(url, headers={"User-Agent": "FLOW-release-catalog", "Accept": "application/json"})
+    headers = {"User-Agent": "FLOW-release-catalog", "Accept": "application/vnd.github+json"}
+    if url.startswith(f"{API}/") and (token := os.environ.get("GH_TOKEN")):
+        headers["Authorization"] = f"Bearer {token}"
+    request = Request(url, headers=headers)
     with urlopen(request, timeout=30) as response:
         return json.load(response)
 
@@ -219,7 +223,8 @@ def run(root, apply):
         existing = {item["tag_name"]: item for page in pages for item in page}
     for platform, source in sources.items():
         catalog = json.loads((root / CHANNELS[platform]).read_text(encoding="utf-8"))
-        pending = list(source(catalog))
+        pending = sorted(source(catalog), key=lambda release: release.version_code
+                         if platform == "android" else version_key(release.version))
         print(f"{platform}: {len(pending)} new release(s)", flush=True)
         for release in pending:
             print(f"  {release.tag}: {', '.join(asset.name for asset in release.assets)}", flush=True)
