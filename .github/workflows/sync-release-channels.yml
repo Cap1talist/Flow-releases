@@ -1,0 +1,58 @@
+name: Sync release channels
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish verified Windows and Android releases
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-catalog-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s scripts -p 'test_*.py'
+      - name: Check public source channels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/sync_releases.py
+
+  publish:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+      - name: Publish new releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/sync_releases.py --publish
+      - name: Update catalog
+        run: |
+          git add README.md channels/windows/stable.json channels/android/apk.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update FLOW release catalog"
+          git push origin HEAD:main
