@@ -28,7 +28,9 @@
 
 ## macOS
 
-Публичной сборки для Mac пока нет.
+**[Скачать FLOW для Mac (DMG)](https://github.com/Cap1talist/Flow-releases/releases/download/macos-v1.0.0-12/Flow-1.0.0-12.dmg)** · 1.0.0 (сборка 12) · [Сведения о версии и SHA-256](https://github.com/Cap1talist/Flow-releases/releases/tag/macos-v1.0.0-12)
+
+Для Mac с Apple Silicon или Intel под управлением macOS 13 Ventura или новее. Откройте DMG, перетащите Flow в «Программы» и запустите приложение оттуда. При первом подключении следуйте подсказке FLOW, чтобы разрешить сетевое расширение.
 
 ## Как подключиться
 

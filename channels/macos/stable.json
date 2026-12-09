@@ -2,5 +2,21 @@
   "schemaVersion": 1,
   "platform": "macos",
   "channel": "stable",
-  "releases": []
+  "releases": [
+    {
+      "version": "1.0.0",
+      "build": "12",
+      "publishedAt": "2026-12-09T16:47:29Z",
+      "sourceCommit": "21909c65567b82175886b27f9d71792ba2d177c2",
+      "releaseUrl": "https://github.com/Cap1talist/Flow-releases/releases/tag/macos-v1.0.0-12",
+      "assets": [
+        {
+          "file": "Flow-1.0.0-12.dmg",
+          "url": "https://github.com/Cap1talist/Flow-releases/releases/download/macos-v1.0.0-12/Flow-1.0.0-12.dmg",
+          "size": 32176860,
+          "sha256": "9580ea31cb12403b9771d48a1d2553d17bfc67510344d4cb67614013c8f30873"
+        }
+      ]
+    }
+  ]
 }
